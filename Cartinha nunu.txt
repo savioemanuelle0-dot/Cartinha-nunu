@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você, Meu Amor 💙</title>
+<style>
+:root {
+--bg-dark: #070B19;
+--bg-card: #0F172A;
+--blue-neon: #38BDF8;
+--blue-soft: #6366F1;
+--text-light: #F8FAFC;
+}
+
+body {
+background-color: var(--bg-dark);
+color: var(--text-light);
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+margin: 0;
+padding: 20px;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+}
+
+#password-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: var(--bg-dark);
+z-index: 9999;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.input-box {
+background: var(--bg-card);
+padding: 30px;
+border-radius: 20px;
+border: 1px solid var(--blue-neon);
+text-align: center;
+box-shadow: 0 0 20px rgba(5e, 189, 248, 0.2);
+}
+
+input[type="number"] {
+padding: 10px;
+border-radius: 8px;
+border: none;
+background: rgba(255,255,255,0.05);
+color: white;
+text-align: center;
+font-size: 1.5rem;
+width: 140px;
+margin: 15px 0;
+}
+
+button {
+padding: 10px 20px;
+border-radius: 8px;
+border: none;
+background: linear-gradient(135deg, var(--blue-neon), var(--blue-soft));
+color: white;
+font-weight: bold;
+cursor: pointer;
+transition: 0.3s;
+}
+
+button:hover {
+opacity: 0.9;
+}
+
+#book-container {
+width: 100%;
+max-width: 500px;
+}
+
+.page {
+background: var(--bg-card);
+border-radius: 15px;
+padding: 24px;
+border: 1px solid rgba(56, 189, 248, 0.3);
+text-align: center;
+margin-bottom: 30px;
+box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+display: none;
+}
+
+.active-page {
+display: block;
+}
+
+.player-container {
+background: linear-gradient(145deg, #1e293b, #0f172a);
+padding: 20px;
+border-radius: 15px;
+margin-top: 20px;
+border: 1px solid var(--blue-neon);
+}
+
+.track-name {
+color: var(--blue-neon);
+font-size: 0.95rem;
+margin-bottom: 12px;
+font-weight: bold;
+text-transform: uppercase;
+}
+
+.controls {
+display: flex;
+flex-direction: column;
+gap: 15px;
+align-items: center;
+}
+
+.btn-group {
+display: flex;
+gap: 10px;
+align-items: center;
+}
+
+img {
+max-width: 100%;
+border-radius: 10px;
+margin: 15px 0;
+}
+
+.timer-val {
+font-size: 2rem;
+color: var(--blue-neon);
+font-weight: bold;
+margin: 10px 0;
+}
+
+.final-msg {
+font-size: 1.5rem;
+font-weight: bold;
+color: var(--blue-neon);
+text-shadow: 0 0 12px var(--blue-neon);
+margin: 25px 0;
+line-height: 1.4;
+}
+
+.nav-buttons {
+display: flex;
+justify-content: space-between;
+margin-top: 25px;
+padding-top: 15px;
+border-top: 1px solid rgba(255,255,255,0.1);
+}
+</style>
+</head>
+<body>
+
+<div id="password-overlay">
+<div class="input-box">
+<h2>🔐 Acesso Restrito</h2>
+<p>Dica: Data especial 💙</p>
+<input type="number" id="password-input" placeholder="••••">
+<br>
+<button onclick="verifyPassword()">Entrar</button>
+</div>
+</div>
+
+<div id="book-container">
+<!-- PÁGINA 1: CAPA -->
+<div class="page active-page" id="page-0">
+<h2>Capa do Nosso Álbum</h2>
+<img src="281.jpg" alt="Capa do álbum">
+
+<div class="player-container">
+<div class="track-name" id="now-playing">Tocando: Levo Comigo</div>
+<div class="controls">
+<div class="btn-group">
+<button onclick="switchTrack(0)">Anterior</button>
+<button id="play-btn" onclick="togglePlay()">▶ Play</button>
+<button onclick="switchTrack(1)">Próxima</button>
+</div>
+<div>
+<span style="font-size: 0.8rem; color: #94A3B8;">Volume: </span>
+<input type="range" id="volume" min="0" max="1" step="0.05" value="0.8" oninput="setVolume(this.value)">
+</div>
+</div>
+</div>
+
+<audio id="audio-player" src="musica1.mp3"></audio>
+
+<div class="nav-buttons">
+<span></span>
+<button onclick="nextPage(1)">Próxima →</button>
+</div>
+</div>
+
+<!-- PÁGINA 2: CONTADOR -->
+<div class="page" id="page-1">
+<h2>Nossa Linha do Tempo</h2>
+<div class="timer-val" id="counter">Calculando...</div>
+
+<ul style="text-align: left; list-style: none; padding: 0; line-height: 2;">
+<li>💙 13/07/2026 — Nosso primeiro abraço 🥰</li>
+<li>💙 11/12/2026 — Nosso primeiro dia a dar as mãos</li>
+<li>💙 11/12/2026 — Primeira vez que a gente se deitou juntos</li>
+</ul>
+
+<div class="nav-buttons">
+<button onclick="nextPage(0)">← Anterior</button>
+<button onclick="nextPage(2)">Próxima →</button>
+</div>
+</div>
+
+<!-- PÁGINAS 3 A 9: FOTOS DO ÁLBUM -->
+<div class="page" id="page-2">
+<h3>1. Sorriso</h3>
+<img src="268.jpg" alt="Sorriso">
+<p>Seu sorriso é tão belo quanto a lua, se eu pudesse ficaria horas te olhando sorrir, você tem um sorriso incrível🤍</p>
+<div class="nav-buttons">
+<button onclick="nextPage(1)">← Anterior</button>
+<button onclick="nextPage(3)">Próxima →</button>
+</div>
+</div>
+
+<div class="page" id="page-3">
+<h3>2. Cabelo</h3>
+<img src="272.jpg" alt="Cabelo">
+<p>Seu cabelo é a coisa mais linda desse mundo, perfeito macio e lindo, eu amaria ficar fazendo carinho nele e sentindo o cheirinho, seu cabelo é perfeito nunys</p>
+<div class="nav-buttons">
+<button onclick="nextPage(2)">← Anterior</button>
+<button onclick="nextPage(4)">Próxima →</button>
+</div>
+</div>
+
+<div class="page" id="page-4">
+<h3>3. Olhar</h3>
+<img src="270.jpg" alt="Olhar">
+<p>Pode existir bilhões de olhares no mundo, mas foi no seu que os meus olhos bateram e me fizeram encantar. Seu olhar perfeito lindo, cheio de amor nos olhos, seus olhinhos são perfeitos mor, amo te olhar e você me olhar de volta.</p>
+<div class="nav-buttons">
+<button onclick="nextPage(3)">← Anterior</button>
+<button onclick="nextPage(5)">Próxima →</button>
+</div>
+</div>
+
+<div class="page" id="page-5">
+<h3>4. Detalhes</h3>
+<img src="62.jpg" alt="Detalhes">
+<p>Eu reparo e amo cada detalhe seu, todos são perfeitos, amo te ver amo te olhar, e amo reparar cada detalhe, tudo em você é lindo e perfeito, eu amo seu corpinho, amo sua barriguinha, amo seu rostinho, amo cada detalhe seu, você é perfeita por completa meu amorzinho</p>
+<div class="nav-buttons">
+<button onclick="nextPage(4)">← Anterior</button>
+<button onclick="nextPage(6)">Próxima →</button>
+</div>
+</div>
+
+<div class="page" id="page-6">
+<h3>5. Primeira Foto de Casal</h3>
+<img src="214.jpg" alt="Primeira foto de casal">
+<p>Cada foto aqui guarda um pedacinho da nossa felicidade, e essa é a que a gente mais ama, nossa primeira fotinha de casal, o dia em que ficamos muito felizes, e mal posso esperar para viver mil outras ao seu lado, e dessa vez como outra coisa mozinho.</p>
+<div class="nav-buttons">
+<button onclick="nextPage(5)">← Anterior</button>
+<button onclick="nextPage(7)">Próxima →</button>
+</div>
+</div>
+
+<div class="page" id="page-7">
+<h3>6. Em Todas as Vidas</h3>
+<img src="290.jpg" alt="Em todas as vidas">
+<p>Se eu pudesse escolher de novo, eu escolheria você em todas as vidas e em todos os universos. Você sempre será minha bbzinha, e eu quero te amar com todo amor da minha vidaaaaaa neném.</p>
+<div class="nav-buttons">
+<button onclick="nextPage(6)">← Anterior</button>
+<button onclick="nextPage(8)">Próxima →</button>
+</div>
+</div>
+
+<div class="page" id="page-8">
+<h3>7. Bom Dia Especial</h3>
+<img src="39.jpg" alt="Bom dia">
+<p>Essa sétima foto, é a fotinha em que a gente acordou cedinho e se viu pela primeira vez, deu bom dia com apelidinhos, a coisa mais fofa, eu adorei esse dia amor, foi muito especial.</p>
+<div class="nav-buttons">
+<button onclick="nextPage(7)">← Anterior</button>
+<button onclick="nextPage(9)">Próxima →</button>
+</div>
+</div>
+
+<!-- PÁGINA 10: CARTINHA DE AMOR -->
+<div class="page" id="page-9">
+<h3>Cartinha de Amor</h3>
+<p style="text-align: left; font-size: 1rem; line-height: 1.8;">
+Meu amor, Escrevo essas palavras para lembrar o quanto você é especial para mim. Obrigado por ter se tornado essa menina incrível pra minha vida, obrigado por ter conquistado meu coração, eu ainda fico sem acreditar que tudo que a gente sonhou hoje está se realizando amor, logo logo iremos viver juntinhos como sempre queríamos. Obrigado me apoiar em cada sonho e por transformar coisas simples em momentos inesquecíveis. Você quando chegou em minha vida tornou tudo mais perfeito e bonito, tudo que você faz por mim é muito especial, obrigado por tudo nunys. Você é o meu lar, a minha paz e o motivo do meu sorriso, é meu porto seguro, eu te amo meu amor, amor da minha vida🥰
+</p>
+<div class="nav-buttons">
+<button onclick="nextPage(8)">← Anterior</button>
+<button onclick="nextPage(10)">Próxima →</button>
+</div>
+</div>
+
+<!-- PÁGINA 11: PROMESSAS -->
+<div class="page" id="page-10">
+<h3>Minhas Promessas</h3>
+<ul style="text-align: left; list-style: none; padding: 0; line-height: 1.8;">
+<li>• Prometo segurar a sua mão nos dias difíceis e comemorar cada vitória nos dias felizes.</li>
+<li>• Prometo continuar te admirando e te fazendo sorrir todos os dias.</li>
+<li>• Prometo respeitar, cuidar e amar você com toda a minha alma.</li>
+<li>• Prometo construir ao seu lado a história mais linda que já existiu.</li>
+<li>• Prometo te dar denguinho sempre.</li>
+<li>• Prometo sempre estar aqui pra quando você precisar de mim.</li>
+<li>• Prometo respeitar suas decisões e todos os seus limites.</li>
+<li>• Prometo nunca te forçar a fazer nada que você não queira.</li>
+</ul>
+<p style="margin-top: 15px; font-weight: bold;">Essas são minhas promessas mozinho, e eu vou cumprir todas, e se precisar mudar mais ainda pra fazer a gente feliz, eu amo vocêee neném.</p>
+<div class="nav-buttons">
+<button onclick="nextPage(9)">← Anterior</button>
+<button onclick="nextPage(11)">Próxima →</button>
+</div>
+</div>
+
+<!-- PÁGINA 12: POEMA E FINAL -->
+<div class="page" id="page-11">
+<h3>Poema pra Você</h3>
+<p style="text-align: left; font-size: 0.95rem; line-height: 1.8;">
+O dia em que te vi<br>
+Meu coração bateu mais forte<br>
+Você entrou na minha vida<br>
+Eu sou uma pessoa de sorte.<br><br>
+
+Eu não sabia que iriamos<br>
+Se tornar o que somos hoje<br>
+Viramos melhores amigos<br>
+E estamos quase sendo amores.<br><br>
+
+Tivemos momentos difíceis<br>
+Mas nunca abaixamos a cabeça<br>
+Sempre cuidamos um do outro<br>
+E iremos cuidar a vida inteira.<br><br>
+
+Nem sempre será tudo feliz<br>
+Poderá ter momentos tristes<br>
+Mas estaremos aqui<br>
+Cuidando um do outro sempre.<br><br>
+
+Vamos passar vários momentos juntos,<br>
+Tudo o que a gente sempre quis<br>
+Estamos realizando agora<br>
+E iremos ser um casal feliz🥰🥺<br><br>
+
+<strong>ass: SAVIO</strong>, feito tudo de coração pra você😘<br>
+Você é e sempre será a minha melhor escolha. Eu te amo infinitamente! 💙✨
+</p>
+
+<div class="final-msg">
+EU TE AMO AMOR DA MINHA VIDA, VOCÊ VAI SER TODINHA MINHAAA, MINHA NENÉM
+</div>
+
+<div class="nav-buttons">
+<button onclick="nextPage(10)">← Anterior</button>
+</div>
+</div>
+
+</div>
+
+<script>
+function verifyPassword() {
+const pass = document.getElementById('password-input').value;
+if (pass === "1112") {
+document.getElementById('password-overlay').style.display = 'none';
+} else {
+alert("Senha incorreta! Dica: É a data em que deram as mãos pela primeira vez.");
+}
+}
+
+let currentPage = 0;
+
+function nextPage(targetIndex) {
+document.getElementById(page-${currentPage}).classList.remove('active-page'); currentPage = targetIndex; document.getElementById(page-${currentPage}).classList.add('active-page');
+}
+
+function updateCounter() {
+const startDate = new Date('2026-06-01T00:00:00');
+const now = new Date();
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+const minutes = Math.floor((diff / 1000 / 60) % 60);
+const seconds = Math.floor((diff / 1000) % 60);
+
+document.getElementById('counter').innerText =
+${days} dias, ${hours}h ${minutes}m e ${seconds}s;
+}
+setInterval(updateCounter, 1000);
+updateCounter();
+
+const audioPlayer = document.getElementById('audio-player');
+const nowPlaying = document.getElementById('now-playing');
+const tracks = ["musica1.mp3", "musica2.mp3"];
+const trackNames = ["Levo Comigo", "Borboletas"];
+let currentTrackIndex = 0;
+
+function togglePlay() {
+if (audioPlayer.paused) {
+audioPlayer.play();
+document.getElementById('play-btn').innerText = "⏸ Pausar";
+} else {
+audioPlayer.pause();
+document.getElementById('play-btn').innerText = "▶ Play";
+}
+}
+
+function switchTrack(index) {
+currentTrackIndex = index;
+audioPlayer.src = tracks[currentTrackIndex];
+nowPlaying.innerText = Tocando: ${trackNames[currentTrackIndex]};
+audioPlayer.play();
+document.getElementById('play-btn').innerText = "⏸ Pausar";
+}
+
+function setVolume(val) {
+audioPlayer.volume = val;
+}
+</script>
+</body>
+</html>
